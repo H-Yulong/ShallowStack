@@ -64,9 +64,6 @@ data Sf (D : LCon) : ∀{n}{Γ : Con}{A : Ty Γ n} → Tm Γ A → Sub · Γ →
       - Γ ⊢ ins : σ → σ' ∷ t          (Instruction well-typed)
       - [wf-env] : env ⊨ Γ as η      (Env realizes context, η for env)
       - [wf-st] : wf-env ⊢ st ⊨ˢ σ   (Stack realizes abstract stack)
-
-    - [??] : Function call parameters, such that
-      - ??
     
     - [len, ms, ns, lf, d] : Lengths and termination marker
 

@@ -40,7 +40,28 @@ The following table lists all the claims in the paper supported by the artifact.
 | §3.4    | Definition 3.2      | `DAM.Config`                   | `Config`                             |
 | §3.4    | Theorem 3.4         | `DAM.Theorem.Progress`         | `Progress`                           |
 
-Additionally, you can view the example DAM code contained in `DAM.Main` and see the trace of machine execution. Load the file with Emacs or VS code Agda mode , then press `C-c C-n`, the system will ask for a term and evaluates its normal form. Enter `Add23.run` or `Add23.run-trace` to see the result or the result with trace.
+For reference, the following table lists the typing judgements implemented in this repository.
+
+| Section | Judgement           | File                           | Name                                 |   Notes |
+| ------- | ------------------- | ----------------------         | -------------------------------      |  -----  |
+| §2.1    | `⊢ Γ`, `Γ ⊢ M : A`  | `Model.Shallow`               | `Con`, `Ty`, `Tm`   | Given as shallow embeddings  |
+| §2.1    | `Γ ⊢ M ▹ N : A`, `Γ ⊢ M ≡ N : A`  | `Model.Shallow`               | `Πβ`, `Πη`, etc.   | Equivalent terms are definitionally equal in Agda, by shallow embedding  |
+| §2.2    | `C ⟶ C'`  | `SECD.Opsem`               | `_↝_`   | Well-typed transitions only |
+| §2.3    | `Γ ⊢ ins : σ ⟶ σ'`  | `SECD.Syntax`               | `Is`, `Instr`   |  |
+| §2.4    | `v ⊨ M : A`  | `SECD.Value`               | `Val`   | The type `A` is implicit |
+| §2.4    | `env ⊨ γ : A`  | `SECD.Value`               | `_⊨_as_`   |  |
+| §2.4    | `(env :γ Γ) ⊢ st ⊨ σ`  | `SECD.Value`               | `_⊢_⊨ˢ_`   |  |
+| §2.4    | `(env :γ Γ) ⊢ fr : [M : A]`  | `SECD.Config`               | `Sf`   |  |
+| §3.2    | `⊢ D`, `D ; Γ ⊢ M : A`, etc. | `DAM.Labels` | DCC rules are given as an encoding, see the discussion below for more detail |
+| §3.3    | `C ⟶ C'`  | `DAM.Opsem`               | `_↝_`   | Well-typed transitions only |
+| §3.4    | `D ; Γ ⊢ ins : σ ⟶ σ'`  | `DAM.Syntax`               | `Is`, `Instr`   |  |
+| §3.4    | `⊢ B : D`  | `DAM.Syntax`               | `Impl`   |  |
+| §3.4    | `D ⊢ v ⊨ M : A`  | `DAM.Value`               | `Val`   | The type `A` is implicit |
+| §3.4    | `D ⊢ env ⊨ γ : A`  | `DAM.Value`               | `_⊨_as_`   |  |
+| §3.4    | `D ; (env :γ Γ) ⊢ st ⊨ σ`  | `DAM.Value`               | `_⊢_⊨ˢ_`   |  |
+| §3.4    | `D ; (env :γ Γ) ⊢ fr : [M : A]`  | `DAM.Config`               | `Sf`   |  |
+
+Additionally, you can view the example DAM program contained in `DAM.Main` and see the trace of its execution. Load the file with Emacs or VS code Agda mode, then press `C-c C-n`, the system will ask for a term and evaluates its normal form. Enter `Add23.run` and `Add23.run-trace` to see the result and the result with trace.
 
 ## Additional artifact information
 
