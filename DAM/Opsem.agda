@@ -446,9 +446,7 @@ data _⊢_↝_ {D : LCon} (I : Impl D) : Config D → Config D → Set₁ where
     {sf : Sf D s η lf}
     ----
     {δ : Sub · Δ}
-    -- {t'' : Tm · (B [ δ ]T)}
     {v : Val D (t [ δ ])}
-    -- {eq-v : (↑ (t [ δ ])) b.≡ ↑ t''}
     {wf-env : env ⊨ sΔ as δ}
     {wf-st : wf-env ⊢ st ⊨ˢ σ}
     {eq-A : A' [ δ ]T b.≡ A [ η ]T}

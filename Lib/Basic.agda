@@ -161,7 +161,3 @@ ext-tt pf = cong (λ a _ → a) pf
 cong-app : ∀{i j}{A : Set i}{B : A → Set j}{f g : (a : A) → B a} → 
   (f ≡ g) → {a : A} → f a ≡ g a
 cong-app refl = refl
-
-eee : ∀{x y} → x + y ≡ x +' y
-eee {zero} {y} = refl
-eee {suc x} {y} = cong suc (eee {x} {y})

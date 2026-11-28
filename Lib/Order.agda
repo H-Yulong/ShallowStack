@@ -15,11 +15,6 @@ data _<_ : ℕ → ℕ → Set where
     refl< : ∀{n} → 0 < suc n
     incr<  : ∀{m n} → ⦃ m < n ⦄ → suc m < suc n
 
-{- Sum types -}
-data Or {ℓ ℓ'} (A : Set ℓ) (B : Set ℓ') : Set (ℓ ⊔ ℓ') where
-    inl : A → Or A B
-    inr : B → Or A B
-
 {- Properties -}
 zero≤ : ∀{n} → 0 ≤ n
 zero≤ {zero} = refl≤
@@ -46,14 +41,6 @@ zero ⊔n y = y
 ≤⊔n-R {zero} {n} = refl≤
 ≤⊔n-R {suc m} {zero} = zero≤
 ≤⊔n-R {suc m} {suc n} = suc≤ ⦃ ≤⊔n-R ⦄
-
--- Dichotomy
-⊔n-dicho : ∀{m n} → Or (m ⊔n n ≡ m) (m ⊔n n ≡ n)
-⊔n-dicho {zero} {n} = inr refl
-⊔n-dicho {suc m} {zero} = inl refl
-⊔n-dicho {suc m} {suc n} with ⊔n-dicho {m} {n}
-... | inl p rewrite p = inl refl
-... | inr p rewrite p = inr refl
 
 toFin : ∀{m n} → m < n → Fin n
 toFin refl< = zero

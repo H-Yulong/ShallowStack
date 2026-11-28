@@ -62,7 +62,6 @@ all-H-Piₖ :
 all-H-Piₖ ℕ.zero L ()
 all-H-Piₖ{id = id} (b.suc k) L lt wf-env hᵉ v pA hv sf eq-A eq-t = 
   Fund (Proc.instr (I L)) 
-    -- H-Is-below ins f
     (H-Is-below (Proc.instr (I L)) (λ {id = id'} L' lt' → all-H-Piₖ k L' (<-pred (<-pred lt' (Proc.wf (I L))) lt)))
     (cons wf-env pA) (hᵉ b., H-unsubst pA hv) nil b.tt eq-A eq-t
 

@@ -1,5 +1,5 @@
 name: Shallow
-depend: standard-library
+depend: 
 include: .
 flags:
   --without-K

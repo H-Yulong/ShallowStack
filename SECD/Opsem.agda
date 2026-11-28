@@ -15,7 +15,6 @@ open import SECD.Value
 open import SECD.Config
 
 open b using (ℕ; _+_)
-open Model.Shallow.Lemmas
 
 private variable
   m n m' len len' len'' ms ms' ns ns' nz lf : ℕ

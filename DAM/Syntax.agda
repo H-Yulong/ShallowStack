@@ -38,8 +38,6 @@ mutual
     --
     POP : {A : Ty Γ n}{t : Tm Γ A} → Instr D sΓ (σ ∷ t) σ
     --
-    -- TPOP : ∀{A : Tm Γ (U n)} → Instr D sΓ (σ ∷ A) σ
-    --
     APP : 
         {A : Ty Γ n}{B : Ty (Γ ▹ A) n}
         {f : Tm Γ (Π A B)} {a : Tm Γ A} → 

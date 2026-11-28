@@ -15,8 +15,6 @@ open import SECD.Opsem
 
 open import SECD.Theorem.Halting
 
--- Lemmas about the shallow model shared with the label-based machine
-open Model.Shallow.Lemmas
 open b using (ℕ; _≡_; _×_)
 
 private variable

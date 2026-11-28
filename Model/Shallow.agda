@@ -555,8 +555,6 @@ mult t t' = iter Nat zero (add (t' [ p² ]) 𝟘) t
 
 {- Assorted lemmas -}
 
-module Lemmas where
-
 -- For the APP case in opsem
 lemma-App1 : 
   ∀ {Δ : Con}{A : Ty Δ n}{δ : Sub · Δ}{a : Tm Δ A} → 

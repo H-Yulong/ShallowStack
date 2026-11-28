@@ -128,10 +128,6 @@ The repository is structured as follows:
   - [`DAM.Examples`] contain example codes of DAM.
   - [`DAM.Main`] imports all files in this folder and defines an interpreter for the machine using the termination proof.
 
-### The halting relation on values
-
-The submitted version of the paper contains an imprecise (and therefore seemingly ill-founded) definition of the halting relation (Definition 2.15). Precisely, the logical relation $H(A)$ should be given as a recursive definition over the normal form of $A$. Our formalization is based on the precise definition (`L104` in `SECD.Theorem.Halting`), where the halting relation `H` is defined by pattern matching on the type `A`. We have fixed this problem in the revised version of the paper.
-
 ### Encodings of DCC and DAM
 
 The Defunctionalized Calculus of Constructions (Section 3.2) is defined as an encoding, in order to avoid the many restrictions Agda pocesses on defunctionalization. We encode DCC's label context as the type signature `DCC.Labels.LCon`, which contains a set of labels `Pi` and meanings of each label `interp` that corresponds to the label's pointed function body. We encode label application `lapp` with shallow embedding, which has the substitution rule `lapp[]` and beta-reduction rule `lapp-β` as expected. Each label also contains an index such that labels of smaller indices cannot refer to labels of larger indices, which encodes the structural requirement of DCC that previous labels cannot refer to later labels. `DAM.Examples` contain concrete examples of defunctionalized label contexts, where `Pi` is defined as a datatype and `interp` maps each label to its shallow-embedded function body, much like traditional defunctionalization.

@@ -12,7 +12,6 @@ open import Model.Context
 open b using (ℕ; _+_)
 
 infixl 5 _∷_
--- infixr 20 _>>_
 
 private variable
   m n ms ns len len' id id' : ℕ  
